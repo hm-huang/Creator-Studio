@@ -580,7 +580,7 @@ Rows are split by source ownership. `ds-components/` rows are independently impo
 | `.btn--ghost` | Transparent, muted text; tints on hover |
 | `.btn--soft` | Resting grey fill (`--foreground` 6% on surface), no border; quiet always-visible secondary（2026-06-12） |
 | `.btn--sm` / `.btn--lg` | Compact 28px (`--control-h-xs`) / large 44px (`--control-h-md`); default `.btn` = 36px (`--control-h-sm`) |
-| `.btn--icon` (+ `--sm` / `--xs`) | Icon-only ghost square; default 36px, compact `--sm` / `--xs` = 32px with 16px glyphs |
+| `.btn--icon` (+ `--sm` / `--xs`) | Icon-only ghost square; default 36px; `--sm` = compact toolbar, `--xs` = compact row action, both 32px with 16px glyphs |
 | `.split-button` > `.split-button__main` + `.dropdown` > `.split-button__caret` | Split button (🟡 molecule): primary main (left-rounded) + caret (right-rounded, inset hairline) opening `.dropdown__menu`; context-aware main label (E-Shop F3, D066) — `split-button.css` |
 
 **Token usage** (→ Pillar 2 Role)

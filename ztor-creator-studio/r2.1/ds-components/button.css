@@ -180,6 +180,7 @@
   border-radius: var(--radius);
 }
 .btn--icon:hover { background: var(--muted); color: var(--foreground); }
+/* Compact icon controls: --sm = toolbar, --xs = row action. Both share the 32px hit area. */
 .btn--icon.btn--sm { width: 32px; height: 32px; padding: 0; }
 .btn--icon.btn--xs { width: 32px; height: 32px; padding: 0; }
 .btn--icon .ztor-icon { width: 16px; height: 16px; stroke-width: 1.2; }
