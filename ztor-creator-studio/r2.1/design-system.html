@@ -3379,6 +3379,24 @@ The first thing buyers see</span>
       <div class="tabs__item" role="tab" aria-selected="false">Auctions</div>
     </nav>
   </div>
+  <div class="matrix-block"><div class="matrix-block__head"><span class="gallery__name">Filter tabs <span class="layer layer--molecule">🟡 molecule</span></span><span class="gallery__when" data-en>Secondary, lower-weight status-filter pill row with live counts — sits on the row <em>below</em> the primary Tabs (primary → secondary). Each pill is a fixed <code>--control-h-xs</code> 28px button, so it lands on the shared control scale. Active = soft <code>--muted</code> fill, deliberately no brand colour. E-Shop F3 status filter. <code>filter-tabs.css</code>.</span><span class="gallery__when" data-zh>次級、較輕量的狀態篩選 pill 列，帶即時數量——置於主 Tabs 的下一行（主→次層級）。每顆 pill 固定為 <code>--control-h-xs</code> 28px button，對齊共用控件尺寸。active＝淡 <code>--muted</code> 填底、刻意不用品牌色。E-Shop F3 狀態篩選。<code>filter-tabs.css</code>。</span></div>
+    <table class="matrix"><thead><tr><th></th><th>default</th><th>:hover</th><th>:focus-visible</th><th>--active</th></tr></thead><tbody>
+      <tr><th>pill + count</th>
+        <td><nav class="filter-tabs"><button class="filter-tabs__item" type="button">Live <span class="filter-tabs__count">12</span></button></nav></td>
+        <td><nav class="filter-tabs"><button class="filter-tabs__item" type="button" style="background:var(--muted);color:var(--foreground)">Live <span class="filter-tabs__count">12</span></button></nav></td>
+        <td><nav class="filter-tabs"><button class="filter-tabs__item" type="button" style="outline:2px solid var(--primary);outline-offset:2px">Live <span class="filter-tabs__count">12</span></button></nav></td>
+        <td><nav class="filter-tabs"><button class="filter-tabs__item filter-tabs__item--active" type="button">Live <span class="filter-tabs__count">12</span></button></nav></td>
+      </tr>
+    </tbody></table>
+  </div>
+  <div class="matrix-block"><div class="matrix-block__head"><span class="gallery__name">Filter tabs · brand</span><span class="gallery__when" data-en><code>.filter-tabs--brand</code> opt-in — soft orange active fill + orange label/count, bubble-less counts; pair with underline (not pill) type tabs (E-Shop F3). Base stays grey elsewhere.</span><span class="gallery__when" data-zh><code>.filter-tabs--brand</code> 選用變體——淡橘 active 填底＋橘色標籤/數字、數字不加泡泡；要搭底線式（非 pill）類型 tab（E-Shop F3）。其他頁預設維持灰底。</span></div>
+    <table class="matrix"><thead><tr><th></th><th>default</th><th>--active</th></tr></thead><tbody>
+      <tr><th>brand</th>
+        <td><nav class="filter-tabs filter-tabs--brand"><button class="filter-tabs__item" type="button">Live <span class="filter-tabs__count">12</span></button></nav></td>
+        <td><nav class="filter-tabs filter-tabs--brand"><button class="filter-tabs__item filter-tabs__item--active" type="button">Live <span class="filter-tabs__count">12</span></button></nav></td>
+      </tr>
+    </tbody></table>
+  </div>
   <p class="field-label" data-en>Do &amp; Don't</p>
   <p class="field-label" data-zh>該做與別做</p>
   <div class="dodont"><div class="dodont__do"><strong><span data-en>Do</span><span data-zh>該做</span></strong><ul><li data-en>Keep exactly one <code>--active</code> tab + matching <code>.tab-panel--active</code> in sync.</li><li data-zh>讓恰好一個 <code>--active</code> tab 與對應的 <code>.tab-panel--active</code> 同步。</li><li data-en>Use <code>.tabs__item-count</code> for record counts.</li><li data-zh>記錄數量用 <code>.tabs__item-count</code>。</li></ul></div><div class="dodont__dont"><strong><span data-en>Don't</span><span data-zh>別做</span></strong><ul><li data-en>Use the orange underline where it isn't a structural active indicator.</li><li data-zh>別在非結構性 active 指示處用橘色底線。</li><li data-en>Leave native button borders on <code>&lt;button&gt;</code> tabs.</li><li data-zh>別讓 <code>&lt;button&gt;</code> tab 留著原生按鈕邊框。</li></ul></div></div>
@@ -3399,6 +3417,8 @@ The first thing buyers see</span>
       <tr><td><code>.tabs__item-count</code></td><td><span data-en>Optional count pill in <code>--muted</code></span><span data-zh>可選的數量 pill，置於 <code>--muted</code></span></td></tr>
       <tr><td><code>.tabs--brand</code></td><td><span data-en>Opt-in pill variant — soft <code>--primary</code> active fill, no underline; for a primary type switch that opts in. Leaves default <code>.tabs</code> unchanged elsewhere</span><span data-zh>opt-in pill 變體 — 淡 <code>--primary</code> active 填色、無底線；供選用的主類型切換。其他頁的預設 <code>.tabs</code> 不受影響</span></td></tr>
       <tr><td><code>.tab-panel</code> / <code>--active</code></td><td><span data-en>Hidden panel / shown panel</span><span data-zh>隱藏面板／顯示面板</span></td></tr>
+      <tr><td><code>.filter-tabs</code> / <code>__item</code> / <code>__item--active</code> / <code>__count</code></td><td><span data-en>Secondary status-filter pill row (wrapping) / 28px token-height pill button / selected（soft <code>--muted</code> fill）/ count badge (JS-driven) — <code>filter-tabs.css</code></span><span data-zh>次級狀態篩選 pill 列（可換行）／28px token 高度 pill 按鈕／選取（淡 <code>--muted</code> 填底）／數量徽章（JS 驅動）— <code>filter-tabs.css</code></span></td></tr>
+      <tr><td><code>.filter-tabs--brand</code></td><td><span data-en>Opt-in — soft <code>--primary</code> active fill + orange label/count, bubble-less counts (E-Shop F3)</span><span data-zh>選用 — 淡 <code>--primary</code> active 填底＋橘色標籤/數字、數字無泡泡（E-Shop F3）</span></td></tr>
     </tbody></table>
     <p class="field-label" data-en>Token usage <span class="field-note">(→ Pillar 2 Role)</span></p>
     <p class="field-label" data-zh>Token 使用 <span class="field-note">（→ Pillar 2 Role）</span></p>
