@@ -181,9 +181,9 @@
 }
 .btn--icon:hover { background: var(--muted); color: var(--foreground); }
 .btn--icon.btn--sm { width: 32px; height: 32px; padding: 0; }
-.btn--icon.btn--xs { width: 28px; height: 28px; padding: 0; }
-.btn--icon .ztor-icon { width: 18px; height: 18px; stroke-width: 1.2; }
-.btn--icon.btn--xs .ztor-icon { width: 14px; height: 14px; }
+.btn--icon.btn--xs { width: 32px; height: 32px; padding: 0; }
+.btn--icon .ztor-icon { width: 16px; height: 16px; stroke-width: 1.2; }
+.btn--icon.btn--xs .ztor-icon { width: 16px; height: 16px; }
 
 /* ---------- Circular icon button (submit / send) ----------
    replaces: composer__send. Add .btn--primary (or .is-active) to flip

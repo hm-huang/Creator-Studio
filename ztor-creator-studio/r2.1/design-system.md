@@ -469,7 +469,7 @@ Rows are split by source ownership. `ds-components/` rows are independently impo
 | Alert | 🟡 molecule | ✓ App | Dashboard alerts panel (`--card`) + inline page warnings (`--row`) + page announcement (`--banner`) + notification bar (`--bar` — rounded + shadow, flush in E-Shop low-stock F2) | [alert.css](./ds-components/alert.css) |
 | Accordion | 🟡 molecule | ✓ App | Collapsible sections (chevron-rotate, height transition) | [accordion.css](./ds-components/accordion.css) |
 | Tabs | 🟡 molecule | ✓ App | Earnings 4 tabs, E-Shop product types (`--brand` soft-orange pill), Projects status, Fans CRM views | [tabs.css](./ds-components/tabs.css) |
-| Filter tabs | 🟡 molecule | ✓ App | Secondary 28px token-height status filter pills with live counts, row below the primary tabs (E-Shop F3). Base = grey-muted active (orders, auction-detail); `.filter-tabs--brand` = soft-orange active + orange/bubble-less counts (E-Shop, paired with underline type tabs) | [filter-tabs.css](./ds-components/filter-tabs.css) |
+| Filter tabs | 🟡 molecule | ✓ App | Secondary 32px compact status filter pills with live counts, row below the primary tabs (E-Shop F3). Base = grey-muted active (orders, auction-detail); `.filter-tabs--brand` = soft-orange active + orange/bubble-less counts (E-Shop, paired with underline type tabs) | [filter-tabs.css](./ds-components/filter-tabs.css) |
 | Cookie banner | 🟡 molecule | ✓ App | Dismissible consent pill, bottom-right | [cookie-banner.css](./ds-components/cookie-banner.css) |
 | Empty stub | 🟡 molecule | ✓ App | Routes not yet built (orange mark + display title + spec refs) | [empty-stub.css](./ds-components/empty-stub.css) |
 | Selection card | 🟡 molecule | ✓ App | Wizard radio cards (3 wizards) + Settings theme picker + display-mode picker | [selection-card.css](./ds-components/selection-card.css) |
@@ -552,7 +552,11 @@ Rows are split by source ownership. `ds-components/` rows are independently impo
 
 **Variants** — Two namespaces both shipped in `button.css`. Docs/canonical `.ztor-btn` (+ `.ztor-btn--outline`); product-density `.btn` with `.btn--primary` (orange), `.btn--outline` (white surface + 1px `--border` hairline, flat — no shadow; 2026-06-12), `.btn--ghost` (transparent → tints on hover), `.btn--soft` (resting grey fill, no border — quiet secondary like toolbar Export).
 
-**Sizes** — `.ztor-btn` default 44px / `--sm` 36px / `--lg` 52px. `.btn` default 13px (9×14 padding) / `--sm` 12px / `--lg` 14px.
+**Sizes** — both namespaces pin height to the shared `--control-h` scale (same tokens as input). `.ztor-btn` default 44px (`--control-h-md`) / `--sm` 36px (`--control-h-sm`) / `--lg` 52px (`--control-h-lg`). `.btn` (product density, one rung denser) default **36px** (`--control-h-sm`, 13px font) / `--sm` **28px** (`--control-h-xs`, 12px font) / `--lg` **44px** (`--control-h-md`, 14px font). Vertical padding is dropped and the label is vertically centred (`align-items:center`); `box-sizing:border-box` keeps the outline variant's 1px border inside the same height, so every variant lands exactly on its token height. (2026-07-03: replaced the old padding-driven 37.5 / 27.5px fractional heights.)
+
+**Icon-only compact sizing** — `.btn--icon` remains a 36px default ghost square, while compact toolbar and row-action variants (`.btn--icon.btn--sm` / `.btn--icon.btn--xs`) use a unified **32×32px** hit area with **16px** glyphs. This keeps E-Shop toolbar actions and kebab row actions on the same compact control rhythm without changing the global button/input token scale.
+
+**Split button** (🟡 molecule) — a `.btn--primary` main action joined to a caret `<summary>` that opens a `.dropdown__menu` of related actions; composes Button + Dropdown. Main label is context-aware and follows the active tab (E-Shop F3, D066). Shown in the §4.2 rendered-preview gallery (context columns: Products / Bundles / Auctions). Full inventory entry above; CSS [`split-button.css`](./ds-components/split-button.css).
 
 **States**
 
@@ -575,7 +579,9 @@ Rows are split by source ownership. `ds-components/` rows are independently impo
 | `.btn--outline` | White surface + 1px `--border` hairline，平面無陰影；padding −1px 補償保持尺寸（2026-06-12 取代「填色當邊」與多餘陰影） |
 | `.btn--ghost` | Transparent, muted text; tints on hover |
 | `.btn--soft` | Resting grey fill (`--foreground` 6% on surface), no border; quiet always-visible secondary（2026-06-12） |
-| `.btn--sm` / `.btn--lg` | Compact / large product densities |
+| `.btn--sm` / `.btn--lg` | Compact 28px (`--control-h-xs`) / large 44px (`--control-h-md`); default `.btn` = 36px (`--control-h-sm`) |
+| `.btn--icon` (+ `--sm` / `--xs`) | Icon-only ghost square; default 36px, compact `--sm` / `--xs` = 32px with 16px glyphs |
+| `.split-button` > `.split-button__main` + `.dropdown` > `.split-button__caret` | Split button (🟡 molecule): primary main (left-rounded) + caret (right-rounded, inset hairline) opening `.dropdown__menu`; context-aware main label (E-Shop F3, D066) — `split-button.css` |
 
 **Token usage** (→ Pillar 2 Role)
 
@@ -1087,7 +1093,7 @@ Static callout — no interactive states.
 
 **Variants** — outline (default) · filled (`-fill` glyphs, e.g. `check-circle-fill`).
 
-**Sizes** — 16px base (`.ztor-icon`) · 14px (`.ztor-icon--sm`) · context overrides (e.g. 18px inside `.btn--icon`).
+**Sizes** — 16px base (`.ztor-icon`) · 14px (`.ztor-icon--sm`) · context overrides (e.g. 16px inside compact `.btn--icon`).
 
 **Registry** — hand-curated set in `icons.js` (the in-use glyphs) + the **full Lucide library (~1,713) in `icons-all.js`**, merged into the registry when that file is loaded (design-system.html only; product pages stay lean). Classified in §4.9 as **in use (38)** vs **not in use (~1,683)**. An icon renders as the literal tag if its name isn't registered.
 
@@ -1110,7 +1116,7 @@ Static, non-interactive — it reflects the host control's state via `currentCol
 
 **Token usage** (→ Pillar 1 Foundation · Iconography)
 
-- `currentColor` — stroke/fill source (inherited from host) · size by context (16 / 14 / 18px)
+- `currentColor` — stroke/fill source (inherited from host) · size by context (16 / 14 / compact icon-button 16px)
 
 **Usage** — Reused by [Button](#42-button) (icon variants), Badge (leading glyph), NavigationMenu, Alert, Composer, Header, Data list, Chart. Decorative icons are `aria-hidden`; icon-only controls carry an `aria-label` on the host `<button>`/`<a>`.
 
@@ -1815,7 +1821,7 @@ The tile itself is static; only the optional `.kpi__link` is interactive.
    OR .composer__textarea              (typed-input variant of the same slot)
   .composer__bar                       (bottom action row · hairline top border)
     .composer__bar-group               (left slot · tool icons)
-      .composer__icon-btn              (32×32 neutral icon affordance · 18px glyph)
+      .composer__icon-btn              (32×32 neutral icon affordance · 16px glyph)
     .composer__bar-group               (right slot)
       .composer__credits               (small muted meter text)
       .composer__send                  (36px circular submit · gray → orange)
@@ -1847,7 +1853,7 @@ The tile itself is static; only the optional `.kpi__link` is interactive.
 | `.composer__textarea` | Typed-input variant of the slot: borderless 132px textarea, `--font-body` 14px |
 | `.composer__bar` | Bottom action row, space-between, 1px `--border` top divider |
 | `.composer__bar-group` | Left/right flex slot inside the bar, `gap:8px` |
-| `.composer__icon-btn` | 32×32 transparent icon button (upload/mic), 18px lucide glyph |
+| `.composer__icon-btn` | 32×32 transparent icon button (upload/mic), 16px lucide glyph |
 | `.composer__credits` | Small muted credit-meter text, no-wrap |
 | `.composer__send` | 36px circular submit, idle gray |
 | `.composer__send--active` | Flips send pill to primary orange when there's content |
