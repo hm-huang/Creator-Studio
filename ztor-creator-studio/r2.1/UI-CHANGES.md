@@ -24,6 +24,16 @@
 - skill 同步：project-ui-creator SKILL.md 元件策略加展示判準條；`_shared/component-inventory.md` §16 加 v9 變更（含「Pillar 5 必須含中間層配方」）。
 - 驗證：headless playwright——4.10 矩陣 9 格單欄位＋In context 連結、4.11 organism 標籤＋pattern 連結、4.30 無內嵌 list、4.82 兩塊展示、Pillar 5 縮圖 9 張／表 9 列／0 缺格列、§4.0 判準在、4.50/4.61 指向在；`check_ds_sync` PASS（唯一 WARN＝既存 fan-store 裸色）；`bump_ver` → `20260708a`。
 
+## 2026-07-08 · Upload tile 空狀態輔助文案常駐（B 反饋導入 · DS 元件）
+
+使用者裁示：建立商品的圖片上傳格，輔助文案需要一直顯示，不依賴 hover；空狀態只保留兩種形態。
+
+- **DS 元件調整**（`ds-components/upload-tile.css`）：`[data-upload].is-empty` 不再把 `__sub` / `__hint` 設為透明；主圖上傳位常駐完整說明，縮圖位常駐 `＋` 與最小尺寸提示。
+- **頁面同步**（`create-product.html`）：主圖／封面上傳位的靜態 fallback 文案改為兩行，與 i18n 與 DS 範例一致。
+- **DS 文件同步**（`design-system.html` / `design-system.md`）：Upload tile 示例改為兩種空狀態：主圖位顯示「Hero image / The first thing buyers see」＋拖放提示＋檔型限制；縮圖位顯示 `＋`＋`Min 600 x 600px`。行為表與 Class API 移除「hover 才顯示更多資訊」描述；`design-system.html` 移除與互動示例重複的靜態展示，改為單一「視覺展示（可點擊試用）」demo。
+- **動機**：上傳格式、尺寸限制是決策必要資訊，應在桌面與觸控環境都可直接看見；hover 只保留作為邊框／底色反饋與已上傳後操作入口。
+- **驗證**：`git diff --check`；headless Chrome 實測 `create-product.html` 主圖 `__sub` / `__hint`、縮圖 `__hint` 均為可見（opacity 1）。
+
 ## 2026-07-07 · DS 頁優化輪：結構修正＋token 文件化補洞＋15 段矩陣卡化（B 反饋導入 · D infra）
 
 使用者指示「優化 r2.1 的 Design System」，盤點後執行三批：

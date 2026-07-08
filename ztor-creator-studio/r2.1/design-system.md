@@ -1021,9 +1021,16 @@ Static callout — no interactive states.
 ```
 ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
 │              ⬡ icon                    │
-│   Hero image — the first thing…        │ └ .upload-tile__title
-│   Min 800 x 800px                      │ └ .upload-tile__hint
+│   Hero image                           │
+│   The first thing buyers see           │ └ .upload-tile__title
+│   Drag & drop or click to browse       │ └ .upload-tile__sub
+│   JPG · PNG · GIF · MP4 · ...          │ └ .upload-tile__hint
 └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+
+┌╌╌╌╌╌╌╌╌╌╌╌┐
+│     +      │
+│ Min 600... │ └ .upload-tile__hint
+└╌╌╌╌╌╌╌╌╌╌╌┘
 ```
 
 **Variants**
@@ -1049,12 +1056,12 @@ Static callout — no interactive states.
 |---|---|
 | `.upload-tile` | 虛線上傳格（flex column 置中） |
 | `.upload-tile--hero` / `--file` | 大格／檔案列尺寸變體 |
-| `.upload-tile__icon` / `__title` / `__hint` | icon／主文案（`--foreground` 500）／限制說明 |
+| `.upload-tile__icon` / `__title` / `__sub` / `__hint` | icon／主文案（`--foreground` 500）／輔助說明／限制說明 |
 | `.upload-tile.is-filled` | 已選檔狀態（非互動）：實線邊框＋`--status-success`（含 `__title` 轉綠）。create-auction／create-event／register-ip 的 toggle 共用（2026-06-16 promote 自頁內） |
 | `.upload-grid` | 4 欄縮圖 grid（gap 10px） |
 | `.upload-grid--2x2` | 縮圖 grid 改 2 欄（並排 showcase 用） |
 | `.upload-showcase` | 主圖＋縮圖格並排兩等寬欄（≤880px 收回堆疊） |
-| `[data-upload]`（互動上傳格） | opt-in 開啟互動上傳（`partials/upload-tile.js` 增強）。狀態：`.is-empty`（hover 現 `__sub`/`__hint` 更多資訊）→ `.is-uploading`（`__thumb`＋frosted `__overlay`＋`__progress`/`__bar`，假走 ~2.5s）→ `.is-filled`（`__thumb` 鋪滿；hover `__actions`：替換/AI 優化/刪除）→ `.is-optimizing`/`.is-optimized`（`__badge`「已依規格優化」）。就緒仍走 `upload:change` 事件。**AI 優化＝假動作＋產品變更提案（ASSUMPTIONS UIA-037，上游無此功能）** |
+| `[data-upload]`（互動上傳格） | opt-in 開啟互動上傳（`partials/upload-tile.js` 增強）。狀態：`.is-empty`（輔助文案常駐；主圖顯示 `__title`/`__sub`/`__hint`，縮圖顯示 `＋`/`__hint`）→ `.is-uploading`（`__thumb`＋frosted `__overlay`＋`__progress`/`__bar`，假走 ~2.5s）→ `.is-filled`（`__thumb` 鋪滿；hover `__actions`：替換/AI 優化/刪除）→ `.is-optimizing`/`.is-optimized`（`__badge`「已依規格優化」）。就緒仍走 `upload:change` 事件。**AI 優化＝假動作＋產品變更提案（ASSUMPTIONS UIA-037，上游無此功能）** |
 | `.upload-tile__thumb` / `__overlay` / `__spinner` / `__progress` / `__bar` / `__actions` / `__act`(`--ai`) / `__badge` | 互動上傳格的注入子元素（縮圖／進行中罩／spinner／進度條／hover 動作／AI 優化徽章）；全 token 驅動，罩用 `color-mix(--foreground/--card)` 主題自適應 |
 | `[data-upload="content"]`（內容檔模式） | 內容檔（音樂/影片/檔案，§4.2 F11）：上傳後可**播放**（音訊/影片，真實 `<audio>`/`<video>`）與刪除，操作比照顯示圖、**無 AI**。影片顯示影格（`.upload-tile__video`）、音訊/檔案顯示檔型圖示＋檔名（`.upload-tile__filemark`/`__filename`）；動作＝`__act--play`（播放/暫停切換）＋替換＋刪除；`accept` 由頁面以 `data-upload-accept` 指定（音樂→`audio/*`、影視→`video/*`）。`.upload-tile--playable` 才顯示播放鈕。呈現層 demo（不真上傳） |
 
@@ -1063,11 +1070,12 @@ Static callout — no interactive states.
 - border `--border`(dashed) · radius `--radius-md` · text `--muted-foreground` / title `--foreground` · hover bg `--muted`
 - 互動態：進度/徽章/AI 強調 `--primary`(+`--primary-foreground`) · 進行中罩 `color-mix(--card 82%)` · hover 動作罩 `color-mix(--foreground 42%)` · 動作鈕 `--card`/`--shadow-card`
 
-**Usage** — 建立流程的上傳入口。限制（最小尺寸／檔型）一律寫進 `__hint`，不留光禿格。一般空狀態用 `empty-stub`，不用這個。需要真正「選圖→上傳→hover 動作」時加 `[data-upload]`（見 create-product「Show it off」），並在頁面監聽 `upload:change` 更新就緒。
+**Usage** — 建立流程的上傳入口。圖片空狀態只保留兩種：主圖格常駐完整輔助文案（title + sub + file-type hint），縮圖格常駐 `＋` + `Min 600 x 600px`。限制（最小尺寸／檔型）一律寫進 `__hint`，不留光禿格。一般空狀態用 `empty-stub`，不用這個。需要真正「選圖→上傳→hover 動作」時加 `[data-upload]`（見 create-product「Show it off」），並在頁面監聽 `upload:change` 更新就緒。
 
 **Do & Don't**
 
-- ✅ Do 在 `__hint` 標明限制（Min 800 x 800px／檔型清單）。
+- ✅ Do 讓空狀態輔助文案常駐顯示，不依賴 hover。
+- ✅ Do 在 `__hint` 標明限制（Min 600 x 600px／檔型清單）。
 - ✅ Do 主格用 `--hero`、次要角度用 `.upload-grid`。
 - ❌ Don't 當一般空狀態容器（那是 `empty-stub`）。
 - ❌ Don't 改實線或填色——虛線就是可上傳的訊號。
@@ -1075,10 +1083,21 @@ Static callout — no interactive states.
 **Code example**
 
 ```html
-<div class="upload-tile upload-tile--hero">
-  <span class="upload-tile__icon"><i data-lucide="package" class="ztor-icon"></i></span>
-  <span class="upload-tile__title">Hero image — the first thing buyers see</span>
-  <span class="upload-tile__hint">Min 800 x 800px</span>
+<div class="upload-showcase">
+  <div class="upload-tile upload-tile--hero">
+    <span class="upload-tile__icon"><i data-lucide="files" class="ztor-icon"></i></span>
+    <span class="upload-tile__title">Hero image
+The first thing buyers see</span>
+    <span class="upload-tile__sub">Drag & drop or click to browse</span>
+    <span class="upload-tile__hint">JPG · PNG · GIF · MP4 · MOV · WEBM · up to 1.8GB</span>
+  </div>
+  <div class="upload-grid upload-grid--2x2">
+    <div class="upload-tile">
+      <span class="upload-tile__icon">＋</span>
+      <span class="upload-tile__hint">Min 600 x 600px</span>
+    </div>
+    <!-- repeat 3 thumb tiles -->
+  </div>
 </div>
 ```
 

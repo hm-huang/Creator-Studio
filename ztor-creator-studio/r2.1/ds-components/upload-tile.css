@@ -99,11 +99,9 @@
    ============================================================ */
 .upload-tile[data-upload] { position: relative; overflow: hidden; }
 
-/* 未上傳：hover 才浮現更多資訊（保留空間、只切 opacity，無版面跳動）*/
+/* 未上傳：輔助文案常駐；hero 顯示完整說明，縮圖顯示最小尺寸。*/
 .upload-tile[data-upload].is-empty .upload-tile__sub,
-.upload-tile[data-upload].is-empty .upload-tile__hint { opacity: 0; transition: opacity .15s ease; }
-.upload-tile[data-upload].is-empty:hover .upload-tile__sub,
-.upload-tile[data-upload].is-empty:hover .upload-tile__hint { opacity: 1; }
+.upload-tile[data-upload].is-empty .upload-tile__hint { opacity: 1; }
 
 /* 縮圖（選到的圖，createObjectURL）：非空狀態即鋪滿 */
 .upload-tile__thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }

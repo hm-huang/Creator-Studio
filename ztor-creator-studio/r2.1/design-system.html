@@ -2024,29 +2024,10 @@ code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em
     <span class="layer layer--atom">🟢 atom</span>
   </div>
   <p class="field-label" data-en>Purpose</p><p class="field-label" data-zh>用途</p>
-  <p class="sub__desc" data-en>Dashed upload affordance for create flows (spec 5.1.5.2 Show it off / Prove it's real / digital download). Variants: <code>--hero</code> 1:1 square slot, base tile, <code>--file</code> drop bar; <code>.upload-grid</code> lays out the thumb row. <code>.upload-showcase</code> places the hero (left) and thumb grid (right) side by side as two equal columns; <code>.upload-grid--2x2</code> arranges thumbs 2×2 so its height matches the 1:1 hero (collapses to stacked + 4-up below 880px). Image placeholders match the suggested aspect ratio (800×800 / 600×600 = square). Title uses <code>__title</code>, constraints (min size / file types) go in <code>__hint</code>.</p>
-  <p class="sub__desc" data-zh>建立流程用的虛線上傳格（spec 5.1.5.2 展示它／證明是真的／數位下載檔）。變體：<code>--hero</code> 1:1 正方形大格、基本格、<code>--file</code> 檔案列；<code>.upload-grid</code> 排縮圖列。<code>.upload-showcase</code> 把主圖（左）與縮圖格（右）並排成兩等寬欄；<code>.upload-grid--2x2</code> 把附圖排成 2×2，總高度對齊 1:1 主圖（窄於 880px 收成主圖在上、附圖 4 格在下）。圖片佔位比例對齊建議尺寸（800×800／600×600＝正方形）。主文案放 <code>__title</code>，限制（最小尺寸／檔型）放 <code>__hint</code>。</p>
-  <p class="field-label" data-en>Rendered preview <span class="field-note">(showcase: hero + 2×2 thumb grid)</span></p>
-  <p class="field-label" data-zh>視覺展示 <span class="field-note">(showcase：主圖＋2×2 縮圖格)</span></p>
-  <div class="demo">
-    <div class="upload-showcase">
-      <div class="upload-tile upload-tile--hero">
-        <span class="upload-tile__icon"><i data-lucide="files" class="ztor-icon" style="width:40px;height:40px"></i></span>
-        <span class="upload-tile__title">Hero image
-The first thing buyers see</span>
-        <span class="upload-tile__sub">Drag &amp; drop or click to browse</span>
-        <span class="upload-tile__hint">JPG · PNG · GIF · MP4 · MOV · WEBM · up to 1.8GB</span>
-      </div>
-      <div class="upload-grid upload-grid--2x2">
-        <div class="upload-tile is-filled"><span class="upload-tile__icon"><i data-lucide="check" class="ztor-icon"></i></span><span class="upload-tile__title">Filled</span></div>
-        <div class="upload-tile"><span class="upload-tile__icon">＋</span></div>
-        <div class="upload-tile"><span class="upload-tile__icon">＋</span></div>
-        <div class="upload-tile"><span class="upload-tile__icon">＋</span></div>
-      </div>
-    </div>
-  </div>
-  <p class="field-label" data-en>Interactive uploader <span class="field-note">(opt-in via <code>[data-upload]</code> — click a tile to try: pick an image → fake upload progress → hover for Replace / AI-optimize / Delete)</span></p>
-  <p class="field-label" data-zh>互動上傳格 <span class="field-note">(以 <code>[data-upload]</code> 開啟——點格子試：選圖 → 假上傳進度 → hover 出 替換／AI 優化／刪除)</span></p>
+  <p class="sub__desc" data-en>Dashed upload affordance for create flows (spec 5.1.5.2 Show it off / Prove it's real / digital download). Image empty states keep two forms only: hero with full helper copy, and thumb tile with <code>＋</code> + minimum-size hint. Helper copy stays visible by default.</p>
+  <p class="sub__desc" data-zh>建立流程用的虛線上傳入口（spec 5.1.5.2 展示它／證明是真的／數位下載檔）。圖片空狀態只保留兩種：主圖完整輔助文案、縮圖格 <code>＋</code>＋最小尺寸提示。輔助文案預設常駐顯示。</p>
+  <p class="field-label" data-en>Rendered preview <span class="field-note">(interactive: click a tile to try upload progress, then hover for Replace / AI-optimize / Delete)</span></p>
+  <p class="field-label" data-zh>視覺展示 <span class="field-note">(可點擊試用：選圖 → 假上傳進度 → hover 出 替換／AI 優化／刪除)</span></p>
   <div class="demo">
     <div class="upload-showcase">
       <div class="upload-tile upload-tile--hero" data-upload>
