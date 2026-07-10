@@ -284,11 +284,12 @@
 - `--type-button-label-line-height`: var(--type-label-15-line-height)
 - `--type-button-label-tracking`: var(--type-label-15-tracking)
 
-## 元件（ds-components/，共 66 支；主 class 前 5 個）
+## 元件（ds-components/，共 67 支；主 class 前 5 個）
 
 - `accordion.css` — .ztor-accordion, .ztor-accordion__item, .ztor-accordion__trigger, .ztor-accordion__chevron, .ztor-accordion__content ｜ Ztor — Accordion (FAQ pattern)
 - `album-tracks.css` — .album-tracks, .album-tracks__upload, .album-tracks__upload-label, .album-tracks__req, .album-tracks__upload-hint ｜ Album tracks · 數位商品「音樂專輯」的多曲目管理器
 - `alert.css` — .alert, .alert--card, .alert--snoozed, .alert--row, .alert--banner ｜ Alert — inline notice with status indicator, ico
+- `amount-field.css` — .amount-field, .amount-field__unit, .amount-field__sym, .amount-field__chev, .amount-field--readonly ｜ Ztor — Amount field (money input with a unit pre
 - `badge.css` — .ztor-metric-pill, .ztor-metric-pill__icon, .ztor-badge, .ztor-badge--success, .ztor-badge--error ｜ Ztor — Badge / Inline metric pill / Status dot
 - `bento.css` — .bento ｜ Bento — 12-column grid utility for dashboard / p
 - `button.css` — .ztor-btn, .ztor-btn--outline, .ztor-btn--xs, .ztor-btn--sm, .ztor-btn--lg ｜ Ztor Creator Studio · R 2.1 — Button
@@ -311,7 +312,7 @@
 - `filter-tabs.css` — .filter-tabs, .filter-tabs__item, .filter-tabs__item--active, .filter-tabs__count, .filter-tabs--brand ｜ Filter Tabs — secondary, lighter pill row for na
 - `footer.css` — .ztor-footer, .ztor-footer__inner, .ztor-footer__brand, .ztor-footer__wordmark, .ztor-footer__tagline ｜ Ztor — Footer
 - `form-grid.css` — .form-grid, .form-grid--3 ｜ form-grid.css · 表單欄位並排網格 helper
-- `form-section.css` — .form-section, .form-section__head, .form-section__title, .form-section__sub ｜ form-section.css · 無卡片表單區段（建立流程共用骨架）
+- `form-section.css` — .form-section, .form-section__head, .form-section__title, .form-section__sub, .form-footnote ｜ form-section.css · 無卡片表單區段（建立流程共用骨架）
 - `header.css` — .app-topbar, .app-topbar__brand, .app-topbar__brand-logo, .app-topbar__nav, .app-topbar__nav-group ｜ Ztor Creator Studio — Header (canonical app topb
 - `icon.css` — .ztor-icon, .ztor-icon--sm ｜ Ztor Creator Studio - Icon atom
 - `input.css` — .ztor-input, .ztor-input--xs, .ztor-input--sm, .ztor-input--lg, .ztor-input--xl ｜ Ztor — Input (form field)
